@@ -179,7 +179,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 
 <script>
 {
-  const FORM_ENDPOINT = '';
+  const FORM_ENDPOINT = 'https://hooks.zapier.com/hooks/catch/29867847/oQ02bJIOTxDJ41C/';
   const samples = [
     {bg:'#7a3e2b', btn:'#ffd23f', name:'Harbour Lane Café', tag:'View menu', note:'Café with menu, opening hours and map.'},
     {bg:'#14213d', btn:'#fca311', name:'Sharp Line Barbers', tag:'Book a cut', note:'Barber with prices and online booking.'},
@@ -206,7 +206,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     try {
       const data = Object.fromEntries(new FormData(f));
       data.submitted_at = new Date().toString();
-      await fetch(FORM_ENDPOINT, { method: 'POST', body: new URLSearchParams(data) });
+      await fetch(FORM_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(data) });
       msg.textContent = "Thanks! We've got your details and will be in touch within one working day.";
       f.reset();
     } catch (err) {
